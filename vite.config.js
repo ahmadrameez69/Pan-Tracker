@@ -7,7 +7,7 @@ const sw = () => ({name:'sw', generateBundle(_, bundle){
   this.emitFile({type:'asset',fileName:'sw.js',source:`const C='pan-${v}',F=${JSON.stringify(files)};
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pan-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
-addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
 e.respondWith(caches.match(e.request,{ignoreSearch:true,ignoreVary:true}).then(r=>r||fetch(e.request).catch(()=>caches.match('./'))));});
 addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(w=>w[0]?w[0].focus():clients.openWindow('./')));});`});
 }});

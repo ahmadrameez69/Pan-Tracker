@@ -16,3 +16,6 @@ label{display:block;margin-top:12px}input{display:block;width:100%;padding:8px 4
 .bars{display:flex;align-items:flex-end;gap:2px;height:170px}.bars div{flex:1;display:flex;flex-direction:column;align-items:center}.bars i{width:70%;background:var(--fg)}small{font-size:.65rem}
 table{width:100%;background:var(--card)}progress{width:100%;accent-color:var(--fg)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:2px solid var(--fg);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}nav button{flex:1;padding:4px;font-size:.85rem;border:0}
+.reg{border-collapse:collapse;table-layout:fixed;background:var(--card);margin-top:10px}.reg th,.reg td{border:1px solid var(--fg);padding:8px 4px;text-align:center;overflow-wrap:anywhere}
+.reg th:nth-child(1){width:32%}.reg th:nth-child(2){width:20%}.reg td:nth-child(3){text-align:left}.total{font-weight:700;background:var(--mark);color:#1c2b5a}
+@media print{:root{--bg:#fff;--fg:#000;--card:#fff;--mark:#eee}body{background:#fff}header,nav,.noprint{display:none!important}main{max-width:none;padding:0}.reg th,.reg td{padding:2px 4px;font-size:11pt}}
