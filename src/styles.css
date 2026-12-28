@@ -19,3 +19,4 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);b
 .reg{border-collapse:collapse;table-layout:fixed;background:var(--card);margin-top:10px}.reg th,.reg td{border:1px solid var(--fg);padding:8px 4px;text-align:center;overflow-wrap:anywhere}
 .reg th:nth-child(1){width:32%}.reg th:nth-child(2){width:20%}.reg td:nth-child(3){text-align:left}.total{font-weight:700;background:var(--mark);color:#1c2b5a}
 @media print{:root{--bg:#fff;--fg:#000;--card:#fff;--mark:#eee}body{background:#fff}header,nav,.noprint{display:none!important}main{max-width:none;padding:0}.reg th,.reg td{padding:2px 4px;font-size:11pt}}
+nav{overflow-x:auto}nav button{flex:0 0 auto;padding:4px 12px}.deleted td{text-decoration:line-through;color:var(--red)}.reg td:last-child{font-size:.85rem}
