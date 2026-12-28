@@ -5,7 +5,7 @@ export function useReminder(s,entries,update){
   const check=async()=>{const now=new Date(),day=key(now);
    if(s.lastNotified===day||now.toTimeString().slice(0,5)<s.time||entries.some(e=>e.date===day)||window.Notification?.permission!=='granted')return;
    const r=await navigator.serviceWorker?.getRegistration();if(!r)return;
-   await r.showNotification('Daily Pan Tracker',{body:'A quick check-in: record today’s entry.',icon:'./icon-192.png',tag:'daily'});update({lastNotified:day})};
+   await r.showNotification('Rubab Pan Shop',{body:'A quick check-in: record today’s entry.',icon:'./icon-192.png',tag:'daily'});update({lastNotified:day})};
   check();const t=setInterval(check,30000);document.addEventListener('visibilitychange',check);
   return()=>{clearInterval(t);document.removeEventListener('visibilitychange',check)}},[s,entries]);
 }
