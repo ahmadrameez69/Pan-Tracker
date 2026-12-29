@@ -30,5 +30,5 @@ export default function App(){
  const View=({Register,Today,Progress,Reminders,Backup}[tab]||Owner);
  return <><header><h1>Rubab Pan Shop</h1><Install/></header>
   <main>{signedIn&&<p className="noprint">{user.user_metadata?.full_name} ({user.email}{user.user_metadata?.mobile&&', '+user.user_metadata.mobile}). {status} <button onClick={()=>confirm('Log out? Unsynced records stay on this device.')&&cloud.logout()}>Log out</button></p>}{error&&<p role="alert">{error}</p>}<View {...p} page={tab} owner={profile}/></main>
-  <nav>{[...(owner?['Shop','Customers','Reports','QR']:[]),'Register','Today','Progress','Reminders','Backup'].map(t=><button key={t} aria-current={t===tab} onClick={()=>setTab(t)}>{t}</button>)}</nav></>;
+  <nav>{(owner?['Shop','Customers','Reports','QR']:['Register','Today','Progress','Reminders','Backup']).map(t=><button key={t} aria-current={t===tab} onClick={()=>setTab(t)}>{t}</button>)}</nav></>;
 }
