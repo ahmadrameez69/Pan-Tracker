@@ -16,11 +16,9 @@ export default function Owner({page,owner}){
  if(page==='QR')return <QRPage/>;
  if(!d)return <section>Loading…</section>;
  const live=d.rows.filter(r=>!r.deleted),name=id=>d.profiles.find(p=>p.id===id)?.full_name||'?';
- if(page==='Shop')return <section><h2>Shop dashboard</h2><table className="reg"><tbody>
-  {[['Registered customers',d.profiles.length],["Today's paan (all customers)",sum(live.filter(r=>r.date===today))],['This month',sum(live.filter(r=>r.date.startsWith(today.slice(0,7))))],['Total entries',live.length]].map(([a,b])=><tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
-  <h2>Today by customer</h2><table className="reg"><tbody>{stats.filter(c=>c.today).map(c=><tr key={c.id}><td>{c.full_name}</td><td>{c.today}</td></tr>)}</tbody></table>
-  <h2>Not entered today</h2><p>{stats.filter(c=>!c.hasToday&&c.status==='active').map(c=>c.full_name).join(', ')||'Everyone has entered.'}</p>
-  <h2>Recently registered</h2><p>{[...d.profiles].sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,5).map(c=>`${c.full_name} (${nice(c.created_at.slice(0,10))})`).join(', ')||'None yet.'}</p></section>;
+ if(page==='Shop')return <section><h2>Shop dashboard</h2>
+  <div className="tally"><strong>{d.profiles.length}</strong><span>Registered customers</span></div>
+  <div className="tally"><strong>{sum(live.filter(r=>r.date===today))}</strong><span>Pan sold today</span></div></section>;
  if(page==='Reports'){const days=[...new Set(live.filter(r=>r.date.startsWith(month)).map(r=>r.date))].sort();
   const csv=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Customer,Mobile,Active,Customer deleted,Owner added',...stats.map(c=>[`"${c.full_name.replace(/"/g,'""')}"`,c.mobile,c.mActive,c.mDeleted,c.mOwner].join(','))].join('\r\n')],{type:'text/csv'}));a.download=`shop-report-${month}.csv`;a.click()};
   const list=(rows,f)=>rows.filter(r=>r.date.startsWith(month)&&f(r)).map(r=><tr key={r.user_id+r.id}><td>{nice(r.date)}</td><td>{name(r.user_id)}</td><td>{r.count}</td></tr>);
@@ -33,9 +31,9 @@ export default function Owner({page,owner}){
  const c=sel&&stats.find(x=>x.id===sel);
  if(c)return <Profile c={c} logs={d.logs.filter(l=>l.customer_id===c.id)} back={()=>setSel(null)} reload={load}/>;
  const shown=stats.filter(s=>(s.full_name+(s.mobile||'')).toLowerCase().includes(q.toLowerCase()));
- return <section><label>Search name or mobile<input value={q} onChange={e=>setQ(e.target.value)}/></label>
-  <div style={{overflowX:'auto'}}><table className="reg" style={{minWidth:560}}><thead><tr>{['Name','Mobile','Today','Month','Lifetime','Last entry','Status'].map(h=><th key={h}>{h}</th>)}</tr></thead>
-  <tbody>{shown.map(s=><tr key={s.id} onClick={()=>setSel(s.id)}><td>{s.full_name}</td><td>{s.mobile}</td><td>{s.today}</td><td>{s.month}</td><td>{s.life}</td><td>{s.last==='-'?'-':nice(s.last)}</td><td>{s.status}</td></tr>)}</tbody></table></div></section>;
+ return <section><label>Search name or mobile<input value={q} onChange={e=>setQ(e.target.value)}/></label><p>Today's pan for each customer. Tap a name to see the full history or add an entry.</p>
+  <table className="reg"><thead><tr><th>Name</th><th>Mobile</th><th>Today</th></tr></thead>
+  <tbody>{shown.map(s=><tr key={s.id} onClick={()=>setSel(s.id)}><td>{s.full_name}{s.status==='suspended'?' (suspended)':''}</td><td>{s.mobile}</td><td><b>{s.today}</b></td></tr>)}</tbody></table></section>;
 }
 function Profile({c,logs,back,reload}){
  const [date,setDate]=useState(today),[count,setCount]=useState(''),[note,setNote]=useState(''),[msg,setMsg]=useState('');
